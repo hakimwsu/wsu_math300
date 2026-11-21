@@ -1,0 +1,113 @@
+Record of AI assistance for review
+MATH 300 video SVD project
+Updated November 20, 2026
+
+GitHub Copilot inline autocomplete was the only AI assistance used, for
+U-variable definitions and matrix setup. Cited class materials, research papers,
+and software documentation supported the code and explanations.
+
+Implementation and checks
+
+The script reads the video, converts frames to grayscale, resizes them, stacks
+frame vectors, and computes batch SVD and an incremental column-update SVD.
+An accidental duplicate loop was corrected in the saved practice script.
+The reusable update includes QR reorthogonalization and rank truncation at
+initialization and after every update.
+
+The rank-1, rank-5, and rank-20 experiments include numerical error checks,
+factor-storage calculations, plotting, and automatic plot/CSV export. The
+saved figures use the computed video data. The script was run, its outputs
+were inspected, and additional small-matrix tests checked the implementation.
+
+User contributions established in this chat
+
+The user provided their own push-up video, entered and executed examples,
+reported numerical outputs, reviewed the displayed figures, and requested
+changes and explanations. The user identified himself as the sole student
+participant.
+
+Data and verified results
+
+Source video: 20261113_222244000_iOS.MOV, provided through the user's OneDrive.
+Actual decoded count: 184 frames. The container metadata lists 194, so the
+metadata count was not used as the analyzed count. Every other decoded frame
+gave 92 grayscale frames, resized to width 54 and height 96 pixels. Y therefore
+has shape (5184, 92). Block size is 10. The last block contains two frames.
+
+The known matrix has singular values 5, 5, 2, 0. Additional checks covered
+16 block-size/rank combinations and a case that detects delayed truncation.
+The latest automated full-video run gave approximate untruncated relative
+reconstruction error 8.051e-15, relative spectrum error 8.844e-16, and left
+orthogonality error 1.559e-14. Last digits can vary with floating-point execution.
+
+Rank comparisons and storage values are saved in rank_comparison.csv.
+The image comparisons use sampled frame 47 of 92, with shared display limits
+0 to 255. Errors were measured on floating-point reconstructions before display
+clipping. The implementation preloads Y. Factor storage estimates are not
+measurements of streaming peak memory or comparisons against the encoded MOV.
+
+Sources consulted
+
+November 6, 2026 course material: QR and matrix decompositions.
+https://github.com/say-yas/wsu_math300/tree/main/Nov6_decompositions
+November 9, 2026 course material: reduced SVD and factor shapes.
+https://github.com/say-yas/wsu_math300/tree/main/Nov9_SVD_similarity_transformations
+November 13, 2026 course material: image SVD and compression comparisons.
+https://github.com/say-yas/wsu_math300/tree/main/Nov13_Imagecompression
+These are lesson dates. The shared Overleaf project was also inspected.
+
+Kuehl, Fischer, Hinze and Rung (2023), arXiv:2302.09149, Section 2.2.
+https://arxiv.org/abs/2302.09149
+
+The official project handout was checked again on November 19, 2026.
+https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex
+
+Local and external actions
+
+At the earlier review checkpoint, the complete saved practice.py had 228 physical lines. The earlier unsaved
+editor contents were preserved locally as practice_editor_backup.py, with 139
+physical lines. Both files pass a Python syntax check.
+
+At that earlier review checkpoint, GitHub access had been read-only. No commits,
+pull requests, issues, messages, collaborator invitations, or course submissions
+had been made at that checkpoint. A report review draft and run instructions
+were subsequently prepared. The final poster and course submissions remain
+unfinished.
+
+On November 20, 2026, Sections 2 and 3 of the report draft were clarified.
+The revision explains shared basis images and per-frame
+weights, distinguishes retained rank from block size and frame count, and
+describes projection, residual QR, the small SVD, the second QR correction,
+and truncation in a numbered sequence. The data introduction was reworded
+without changing its facts, and the layout was adjusted to retain five pages
+at the existing 11-point text size. No analysis code or numerical results were
+changed by this revision. The PDF, LaTeX source, and Overleaf review bundle
+were updated locally.
+Publication preparation authorized November 20, 2026
+
+Hakim explicitly requested publishing the latest report and tested code in his
+hakimwsu/wsu_math300 repository and removing older project drafts. The package
+is organized under svd_project. This authorization covers the current report,
+its accompanying figures and results, the code, and the prepared frame data.
+
+The latest report LaTeX source was supplied by Hakim for publication. Its wording
+is retained, and the published PDF is rebuilt from that source.
+Research references support mathematical claims and library usage.
+
+For portable reproduction, a loader change was prepared for the earlier tested
+practice.py. With no video path, it loads data/prepared_frames.npy with
+allow_pickle=False. With a video path as the first command-line argument, it
+uses the same grayscale, resizing, and temporal-sampling pipeline. Closing the
+video iterator is conditional on video input. The --no-show option remains
+available. These changes concern data access and command-line use; the SVD,
+truncation, reorthogonalization, error calculations, and plotting algorithms
+retain the previously reviewed implementation.
+
+The included uint8 data matrix is derived from the same actual recording and
+has shape (5184, 92). The original full video is retained locally by its owner.
+The package includes installation and run instructions, the data description, and
+this publication record. The README identifies the September 18, September 25,
+November 6, November 9, and November 13, 2026 course materials used, together
+with the method papers and software documentation.
+
+The publication history records the actual repository update.
