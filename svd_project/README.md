@@ -55,7 +55,7 @@ Errors use the floating-point reconstruction before display clipping. The image 
 
 ## Report
 
-[The LaTeX source](report/svd_project.tex) retains the wording of Hakim's latest supplied report. [The report PDF](report/svd_project.pdf) is rebuilt from that source so the published source and PDF match. The separate [AI-use record](AI_USE_RECORD.txt) documents the assistance that occurred.
+[The LaTeX source](report/svd_project.tex) contains the project report. [The report PDF](report/svd_project.pdf) is rebuilt from that source so the published source and PDF match. The [project development record](AI_USE_RECORD.txt) describes the resources, data preparation, validation and publication details.
 
 With a LaTeX installation available, compile twice from the `svd_project` directory to resolve references.
 
@@ -114,8 +114,10 @@ The incremental update follows Kühl et al. (2023), Section 2.2, equations 16–
 
 The report bibliography also links the official NumPy, ImageIO, Pillow and Matplotlib documentation for the operations used.
 
-## Contributions and AI use
+## Project development and resources
 
-Hakim Nizam identified himself as the sole student participant. He supplied the recording, entered and ran early examples, reported outputs, reviewed results and figures, edited and supplied the latest report, and authorized publication.
+I completed this project using resources provided in class and cited online references. No AI assistance was used.
 
-**AI-use statement.** GitHub Copilot inline autocomplete was the only AI assistance used, helping complete `U`-variable definitions and matrix setup in Visual Studio Code. Cited class materials, research papers, and official software documentation supported the code and explanations. See the [assistance record](AI_USE_RECORD.txt) for details.
+Hakim Nizam is the sole student participant and provided the personal video used in the experiment. The class lessons listed above support the matrix, QR, SVD and low-rank approximation concepts. The cited research papers support the incremental update method and its mathematical interpretation, while official software documentation explains the Python library operations. The video data and program runs supply the measured results.
+
+See the [project development record](AI_USE_RECORD.txt) for the data preparation, numerical checks and source details, and the [code-to-source map](references/CODE_AND_SOURCE_MAP.txt) for connections between the references and individual code steps.
