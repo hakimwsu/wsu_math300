@@ -1,43 +1,58 @@
 \documentclass{article}
 \usepackage[paperwidth=48in,paperheight=36in,margin=.65in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,array,booktabs,graphicx,xcolor}
+\usepackage{lmodern,amsmath,amssymb,array,booktabs,graphicx,xcolor,tikz}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}{poster/figures/}}
 \definecolor{navy}{HTML}{162741}
 \definecolor{teal}{HTML}{0B6664}
 \definecolor{pale}{HTML}{EAF3F2}
 \definecolor{muted}{HTML}{435364}
+\definecolor{canvas}{HTML}{EFF4F6}
+\definecolor{seafoam}{HTML}{BCE1DA}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\fboxsep}{12pt}
+\setlength{\tabcolsep}{20pt}
+\pagecolor{canvas}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{12pt}
+\setlength{\parskip}{9pt}
 \setlength{\emergencystretch}{3em}
-\newcommand{\heading}[1]{\par\vspace{24pt}{\color{teal}\fontsize{42}{48}\selectfont\bfseries #1\par}\vspace{13pt}}
-\newcommand{\smallheading}[1]{\par\vspace{16pt}{\color{navy}\bfseries #1}\par\vspace{5pt}}
+\newcommand{\heading}[1]{\par\vspace{15pt}\noindent
+\colorbox{teal}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{white}\fontsize{39}{46}\selectfont\bfseries #1\strut\par}}\par\vspace{12pt}}
+\newcommand{\smallheading}[1]{\par\vspace{17pt}{\color{teal}\bfseries #1}\par\vspace{5pt}}
 \newcommand{\captiontext}[1]{{\fontsize{25}{31}\selectfont\color{muted}#1\par}}
 \newcommand{\T}{\mathsf{T}}
 \newcommand{\F}{\mathrm{F}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\reviewfigure}[2]{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1.pdf}}
 \begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.north west) rectangle ([yshift=-4.10in]current page.north east);
+\fill[teal] ([yshift=-4.10in]current page.north west) rectangle ([yshift=-4.20in]current page.north east);
+\fill[white,rounded corners=17pt] ([xshift=.42in,yshift=-4.52in]current page.north west) rectangle ([xshift=15.73in,yshift=1.30in]current page.south west);
+\fill[white,rounded corners=17pt] ([xshift=16.35in,yshift=-4.52in]current page.north west) rectangle ([xshift=31.65in,yshift=1.30in]current page.south west);
+\fill[white,rounded corners=17pt] ([xshift=32.27in,yshift=-4.52in]current page.north west) rectangle ([xshift=47.58in,yshift=1.30in]current page.south west);
+\end{tikzpicture}
 \fontsize{29}{36}\selectfont
-\color{navy}
+\color{white}
 \begin{minipage}[t]{.72\textwidth}
 {\fontsize{100}{108}\selectfont\bfseries One Push-Up, 92 Frames\par}
 \vspace{12pt}
-{\fontsize{49}{58}\selectfont\color{teal}Comparing batch and incremental SVD\par}
+{\fontsize{49}{58}\selectfont\color{seafoam}Comparing batch and incremental SVD\par}
 \vspace{17pt}
 {\fontsize{34}{42}\selectfont Hakim Nizam \quad $\vert$ \quad MATH 300 \quad $\vert$ \quad Fall 2026\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{.255\textwidth}
 \vspace{11pt}
-\colorbox{pale}{\parbox{.94\linewidth}{\vspace{16pt}\centering\color{teal}\fontsize{39}{47}\selectfont\bfseries
+\colorbox{pale}{\parbox{.94\linewidth}{\vspace{16pt}\centering\color{teal}\fontsize{49}{57}\selectfont\bfseries
 Rank 20: 4.17\% error\par
 \vspace{10pt}\fontsize{27}{34}\selectfont\mdseries Incremental, over all 92 frames.\\Batch: 4.13\%.\vspace{16pt}}}
 \end{minipage}
 \par\vspace{24pt}
-{\color{teal}\rule{\textwidth}{3pt}}
+{\color{seafoam}\rule{\textwidth}{3pt}}
 \par\vspace{7pt}
+\color{navy}
 \begin{minipage}[t]{.318\textwidth}
 \heading{1 \quad Can a few patterns represent motion?}
 Consecutive frames share a room, a camera view and a moving subject. SVD expresses the video through shared \textbf{basis images} and different weights in each frame. Does processing frames in blocks retain the accuracy of processing them together? [1,2]
@@ -116,11 +131,11 @@ Errors use floating-point reconstructions \textbf{before display clipping}. The 
 \renewcommand{\arraystretch}{1.35}
 \begin{tabular}{@{}r rr@{}}
 \toprule
-Rank $q$ & Batch error & Incremental error\\
+\textbf{\color{teal}Rank $q$} & \textbf{\color{teal}Batch error} & \textbf{\color{teal}Incremental error}\\
 \midrule
 1  &27.2092\%&27.2636\%\\
 5  & 9.6202\%& 9.6810\%\\
-20 & 4.1284\%& 4.1651\%\\
+\textbf{20} & \textbf{4.1284\%}& \textbf{4.1651\%}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -138,10 +153,10 @@ Rank-$q$ factors store $q(N+T+1)$ numbers when singular values are stored as a v
 \renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}l r@{}}
 \toprule
-Representation & Bytes\\
+\textbf{\color{teal}Representation} & \textbf{\color{teal}Bytes}\\
 \midrule
 Dense prepared matrix, float64&3,815,424\\
-Rank-20 factors, float64&844,320\\
+\textbf{Rank-20 factors, float64}&\textbf{844,320}\\
 Prepared pixel matrix, uint8&476,928\\
 \bottomrule
 \end{tabular}
@@ -163,7 +178,7 @@ Hakim supplied the personal recording, entered and ran examples, reported output
 [4] S. Sayyad, MATH 300: \href{https://github.com/say-yas/wsu_math300/tree/main/Nov6_decompositions}{Nov.\ 6 QR (Activity XXX)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov9_SVD_similarity_transformations}{Nov.\ 9 reduced SVD (XXXI)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov13_Imagecompression}{Nov.\ 13 image compression (XXXII)}.\par
 [5] NumPy 2.4.6, \texttt{linalg.svd}/\texttt{qr}; ImageIO 2.37.3; Pillow 12.3.0; Matplotlib 3.11.0. Software for the recorded experiment and figures.
 \end{minipage}
-\par\vspace{20pt}
+\par\vspace{13pt}
 {\color{teal}\rule{\textwidth}{2pt}}\par\vspace{9pt}
 {\fontsize{24}{30}\selectfont\color{muted}\textbf{REVIEW DRAFT.} Prepared December 8, 2026. Mathematical results are recorded experiment outputs; layout and explanatory text are review material.}
 \end{document}
