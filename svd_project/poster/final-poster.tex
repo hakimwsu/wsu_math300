@@ -1,0 +1,169 @@
+\documentclass{article}
+\usepackage[paperwidth=48in,paperheight=36in,margin=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,booktabs,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{poster/figures/}}
+\definecolor{navy}{HTML}{162741}
+\definecolor{teal}{HTML}{0B6664}
+\definecolor{pale}{HTML}{EAF3F2}
+\definecolor{muted}{HTML}{435364}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\heading}[1]{\par\vspace{24pt}{\color{teal}\fontsize{42}{48}\selectfont\bfseries #1\par}\vspace{13pt}}
+\newcommand{\smallheading}[1]{\par\vspace{16pt}{\color{navy}\bfseries #1}\par\vspace{5pt}}
+\newcommand{\captiontext}[1]{{\fontsize{25}{31}\selectfont\color{muted}#1\par}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\reviewfigure}[2]{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1.pdf}}
+\begin{document}
+\fontsize{29}{36}\selectfont
+\color{navy}
+\begin{minipage}[t]{.72\textwidth}
+{\fontsize{100}{108}\selectfont\bfseries One Push-Up, 92 Frames\par}
+\vspace{12pt}
+{\fontsize{49}{58}\selectfont\color{teal}Comparing batch and incremental SVD\par}
+\vspace{17pt}
+{\fontsize{34}{42}\selectfont Hakim Nizam \quad $\vert$ \quad MATH 300 \quad $\vert$ \quad Fall 2026\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.255\textwidth}
+\vspace{11pt}
+\colorbox{pale}{\parbox{.94\linewidth}{\vspace{16pt}\centering\color{teal}\fontsize{39}{47}\selectfont\bfseries
+Rank 20: 4.17\% error\par
+\vspace{10pt}\fontsize{27}{34}\selectfont\mdseries Incremental, over all 92 frames.\\Batch: 4.13\%.\vspace{16pt}}}
+\end{minipage}
+\par\vspace{24pt}
+{\color{teal}\rule{\textwidth}{3pt}}
+\par\vspace{7pt}
+\begin{minipage}[t]{.318\textwidth}
+\heading{1 \quad Can a few patterns represent motion?}
+Consecutive frames share a room, a camera view and a moving subject. SVD expresses the video through shared \textbf{basis images} and different weights in each frame. Does processing frames in blocks retain the accuracy of processing them together? [1,2]
+
+\smallheading{The same prepared video for both methods}
+Personal recording, November 13, 2026. Of 184 decoded frames, keep every other frame to obtain \textbf{92}. Convert to grayscale and resize to \textbf{96 high $\times$ 54 wide}; flatten each into one column:
+\[
+Y=[y_1\;\cdots\;y_{92}]\in\mathbb R^{5184\times92}.
+\]
+No mean image is subtracted. The error metrics refer to the prepared pixels. [3]
+\begin{center}
+\reviewfigure{timeline}{3.45in}
+\end{center}
+\captiontext{Selected frames show the changing pose against a mostly fixed background. Every analyzed frame has the same pixel ordering and intensity scale.}
+
+\heading{2 \quad Update the SVD, ten frames at a time}
+Batch SVD gives $Y=U\Sigma V^\T$. Approach A appends a block $B$ of up to $b=10$ new columns; the final block has two. Retained rank $q$ is a separate choice. [1,2]
+
+\smallheading{Project, then describe the new directions}
+For current factors $\widetilde Y=U\Sigma W$, with $W=V^\T$,
+\[
+M=U^\T B,\qquad P=B-UM,\qquad P=Q_P R_P.
+\]
+Build a smaller coordinate problem:
+\[
+C=[U\;Q_P],\quad
+K=\begin{bmatrix}\Sigma&M\\0&R_P\end{bmatrix},\quad
+D=\begin{bmatrix}W&0\\0&I_b\end{bmatrix}.
+\]
+Then $[\widetilde Y\;B]=CKD$. Similar frames can make $P$ nearly dependent, so a second QR repairs the expanded basis:
+\[
+C=Q_C R_C,\qquad H=R_C K=\widehat U\widehat\Sigma\widehat W.
+\]
+The factor $R_C$ must enter $H$ to preserve the represented matrix. Update
+\[
+U_{\rm new}=Q_C\widehat U,\quad
+\Sigma_{\rm new}=\widehat\Sigma,\quad
+W_{\rm new}=\widehat W D.
+\]
+\textbf{Keep at most $q$ components after initialization and every update.} At $q=20$, a normal update uses a $30\times30$ core rather than the full $5184\times92$ matrix. [2,4]
+
+\smallheading{Check the algorithm before interpreting the video}
+A known-answer matrix has singular values $5,5,2,0$. For the full video \emph{without truncation}, recorded diagnostics are:
+\[
+\begin{aligned}
+\text{relative reconstruction error}&=8.051\times10^{-15},\\
+\text{relative singular-value error}&=8.844\times10^{-16},\\
+\|U^\T U-I\|_\F&=1.559\times10^{-14}.
+\end{aligned}
+\]
+\captiontext{These separately check pixels, spectrum and final basis orthogonality. They indicate agreement with batch SVD to floating-point rounding for this run; they are not a per-update orthogonality history.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.318\textwidth}
+\heading{3 \quad See what rank preserves}
+The original sampled \textbf{frame 47 of 92} is shown with batch and incremental reconstructions at ranks 1, 5 and 20. All panels use the same grayscale display limits, 0--255.
+\begin{center}
+\reviewfigure{reconstructions}{13.9in}
+\end{center}
+\captiontext{The panel labels identify the method and retained rank. These pictures show one frame; the errors below include every prepared pixel in all 92 frames.}
+
+\smallheading{More modes restore moving edges}
+Rank 1 retains the broad room structure but blends different body positions. Rank 5 reduces ghosting; rank 20 recovers more edge detail. Batch and incremental images look close here, while the whole-video errors distinguish them quantitatively.
+
+\begin{center}
+\reviewfigure{error-vs-rank}{6.4in}
+\end{center}
+\captiontext{Relative Frobenius error, expressed as a percentage, for separate rank-capped runs. Lines connect only the three tested ranks; they do not represent additional experiments.}
+\[
+e_q=\frac{\|Y-Y_q\|_\F}{\|Y\|_\F}.
+\]
+Errors use floating-point reconstructions \textbf{before display clipping}. The batch optimum is the reference for each rank.
+\end{minipage}\hfill
+\begin{minipage}[t]{.318\textwidth}
+\heading{4 \quad Close agreement, with a measurable gap}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}r rr@{}}
+\toprule
+Rank $q$ & Batch error & Incremental error\\
+\midrule
+1  &27.2092\%&27.2636\%\\
+5  & 9.6202\%& 9.6810\%\\
+20 & 4.1284\%& 4.1651\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+At rank 20 the gap is \textbf{0.0367 percentage points}. Batch SVD gives the globally best rank-$q$ approximation in this norm. Incremental updates permanently discard directions: a weak early direction may matter later. The gap can depend on the video and frame order.
+
+\begin{center}
+\reviewfigure{spectrum}{5.1in}
+\end{center}
+\captiontext{Singular values on a logarithmic vertical scale. Batch and untruncated incremental curves overlap to numerical precision.}
+The first mode captures \textbf{92.60\% of squared pixel intensity}. Because the data are uncentered, the fixed background and common brightness contribute strongly. This percentage does not measure recovery of the moving subject. [4]
+
+\heading{5 \quad What does ``compression'' save?}
+Rank-$q$ factors store $q(N+T+1)$ numbers when singular values are stored as a vector. For $q=20$:
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Representation & Bytes\\
+\midrule
+Dense prepared matrix, float64&3,815,424\\
+Rank-20 factors, float64&844,320\\
+Prepared pixel matrix, uint8&476,928\\
+\bottomrule
+\end{tabular}
+\end{center}
+The factors use \textbf{22.13\%} of the dense float64 payload, or \textbf{4.52 times fewer bytes}. They are \textbf{1.77 times larger} than the uint8 pixel matrix. This is an array-storage comparison, not encoded video-file compression.
+
+\smallheading{Limits and next questions}
+One fixed-camera clip, three ranks and one block size were tested. Grayscale, resizing and frame sampling already discard information. The current script \textbf{preloads $Y$}; factor counts are not measured peak-memory savings. No runtime or speed advantage is established. Testing scene changes, frame order and block size would extend the evidence.
+
+\smallheading{Contributions and software assistance}
+\fontsize{25}{31}\selectfont
+Hakim supplied the personal recording, entered and ran examples, reported outputs and reviewed the work. GitHub Copilot inline autocomplete was the only AI assistance used, for variable definitions and matrix setup. Cited class notes, method papers and software documentation supported the method, code and figures.
+
+\smallheading{Sources and links to class}
+\fontsize{23}{29}\selectfont
+[1] S. Sayyad, \href{https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.pdf}{\emph{Compressing a Video with the (Incremental) SVD}}, MATH 300 project brief, Fall 2026, pp.\ 5--6.\par
+[2] N. K\"uhl et al., \emph{An incremental singular value decomposition approach}, 2023, \href{https://arxiv.org/abs/2302.09149}{arXiv:2302.09149}, \S2.2.\par
+[3] H. Nizam, personal push-up recording, Nov.\ 13, 2026; derived prepared frames.\par
+[4] S. Sayyad, MATH 300: \href{https://github.com/say-yas/wsu_math300/tree/main/Nov6_decompositions}{Nov.\ 6 QR (Activity XXX)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov9_SVD_similarity_transformations}{Nov.\ 9 reduced SVD (XXXI)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov13_Imagecompression}{Nov.\ 13 image compression (XXXII)}.\par
+[5] NumPy 2.4.6, \texttt{linalg.svd}/\texttt{qr}; ImageIO 2.37.3; Pillow 12.3.0; Matplotlib 3.11.0. Software for the recorded experiment and figures.
+\end{minipage}
+\par\vspace{20pt}
+{\color{teal}\rule{\textwidth}{2pt}}\par\vspace{9pt}
+{\fontsize{24}{30}\selectfont\color{muted}\textbf{REVIEW DRAFT.} Prepared December 8, 2026. Mathematical results are recorded experiment outputs; layout and explanatory text are review material.}
+\end{document}
