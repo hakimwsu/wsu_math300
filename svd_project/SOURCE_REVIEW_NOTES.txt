@@ -1,8 +1,11 @@
 Project source review notes
 MATH 300 video SVD project
-Updated November 20, 2026
+Updated December 8, 2026
 
-I completed this project using resources provided in class and cited online references. No AI assistance was used.
+GitHub Copilot inline autocomplete was the only AI assistance used, for
+U-variable definitions and matrix setup. Cited class materials, research papers,
+and software documentation supported the code and explanations.
+See AI_USE_RECORD.txt for the AI-use statement.
 
 I used the class lessons on matrix decompositions, reduced SVD, and image
 compression to understand the project methods. The cited research papers and

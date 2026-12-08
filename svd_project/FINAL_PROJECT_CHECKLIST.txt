@@ -1,0 +1,98 @@
+MATH 300 final-project review
+December 8, 2026
+
+Reviewed starting commit
+f6a79cc0f5b0d2d704c6b5ec10f93f4e15e001ab
+Repository https://github.com/hakimwsu/wsu_math300
+Project directory svd_project
+
+Current experiment
+
+Personal push-up video. Approach A. Prepared frames are 96 pixels high and
+54 pixels wide. Matrix Y has shape (5184, 92), with uint8 grayscale values.
+Every other decoded source frame is used, starting at zero. Block size is
+10 and the final block has two columns. The rank caps are 1, 5 and 20.
+The rank experiments each process all 92 prepared frame columns.
+
+Checks completed
+
+PASS Fresh Windows Python 3.14.7 environment installed all six exact pins.
+PASS Documented work/practice.py --no-show command completed successfully
+     in a disposable copy of the unmodified starting project.
+PASS Prepared data checksum equals metadata's SHA-256
+     1301121ae2e64c455ccd6e3df7bfa6cebdd3020e34a555395eded565943f8f16.
+PASS Shape, uint8 type, pixel range, and retained source indices verified.
+PASS Known-answer matrix returned singular values 5, 5, 2, 0 and rebuilt it.
+PASS All saved rank-comparison values reproduced within floating tolerance.
+PASS Batch residual errors matched discarded-singular-value errors.
+PASS Independent audit of the existing update passed 200 small-matrix
+     shape/block/rank combinations, including dependent columns, zero
+     matrices, near dependence, short final blocks and wide/tall arrays.
+PASS Independent scaling checks at 1e-100 and 1e100 and a counterexample
+     exercising truncation after each update.
+PASS Five-page report visually checked. Its quantitative content matches
+     the prepared data and included CSV.
+PASS Poster PDF compiled as one 48-by-36-inch landscape page. All figures,
+     mathematical labels and references were rendered and visually checked.
+PASS Poster figure builder ran using the project's pinned dependencies and
+     the existing practice.py analysis. The poster also compiled from the
+     project directory using the documented command.
+
+December 8 rerun diagnostics, before any rounding for presentation
+Untruncated relative reconstruction error   7.966e-15
+Untruncated relative spectrum error         6.021e-16
+Final left-basis orthogonality error        1.735e-14
+The November 20 report records a previous run. Last digits vary with the
+numerical environment. Both runs agree with the batch reference to rounding.
+
+Required final comparisons
+q    Batch error       Incremental error
+1    27.2091762467%    27.2635800540%
+5     9.6202245413%     9.6810447781%
+20    4.1284354031%     4.1651400408%
+
+The poster review draft includes original and batch/incremental versions
+of sampled frame 47 at these ranks, a whole-video error plot, interpretation
+of the small accuracy gap, and the limits of factor-storage estimates.
+The separate four-frame strip illustrates the pose through the recording.
+All 92 frames contribute to the errors.
+
+Storage interpretation
+Dense float64 matrix                       3,815,424 bytes
+Prepared uint8 matrix                        476,928 bytes
+Rank-20 float64 factors                      844,320 bytes
+The factors occupy 22.13% of the dense float64 payload and about 1.77 times
+the uint8 payload. The script preloads Y and constructs reconstructions.
+These counts do not measure peak RAM, runtime gains or MOV file compression.
+No block-size timing experiment is claimed. That study is optional.
+
+Submission steps still requiring completion or verification
+
+The official brief gives Friday, December 11, 2026 for the poster PDF on
+Crowdmark and the repository link separately on Canvas. The brief does not
+specify a cutoff hour. Verify the current Canvas details.
+
+The poster must already be submitted before the individual 30-minute oral.
+The student's December 14 appointment is tentative in this conversation and
+has not been independently confirmed. Bring a cloned repo and working local
+environment and practise running it without further installation.
+
+Repository publication and local generation do not establish a Canvas or
+Crowdmark submission. Check the submitted link points to this project folder.
+
+AI assistance and references
+
+GitHub Copilot inline autocomplete was the only AI assistance used, for
+U-variable definitions and matrix setup. Cited class materials, research papers,
+and software documentation supported the code and explanations.
+AI_USE_RECORD.txt records this assistance and the supporting resources.
+
+The 60/50 report score was reported by the student. This audit did not inspect
+an official marking sheet and does not predict a poster or oral grade.
+
+Sources
+https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex
+data/metadata.json
+outputs/rank_comparison.csv
+work/practice.py
+report/svd_project.pdf

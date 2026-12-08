@@ -1,8 +1,27 @@
 Project development record
 MATH 300 video SVD project
-Updated November 20, 2026
+Updated December 8, 2026
 
-I completed this project using resources provided in class and cited online references. No AI assistance was used.
+GitHub Copilot inline autocomplete was the only AI assistance used, for
+U-variable definitions and matrix setup. Cited class materials, research papers,
+and software documentation supported the code and explanations.
+
+Recorded assistance and contributions
+
+Hakim provided the personal push-up recording, entered and ran early examples,
+reported outputs, reviewed figures and explanations, edited and supplied later
+report text, and authorized repository publication. He identified himself as
+the sole student participant. Copilot inline autocomplete for U-variable definitions and
+matrix setup was recorded in the November 20 report.
+
+On December 8, a clean copy of the published repository was reviewed and the
+existing project was run in a fresh environment. Independent numerical checks
+were performed. The poster figure builder, work/report_build/build_poster_figures.py,
+and the poster review draft, figures, text, and layout were added.
+
+Official project handout
+
+https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex
 
 Project approach
 

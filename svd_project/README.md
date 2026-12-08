@@ -6,7 +6,7 @@ The algorithm processes blocks of ten frames, ending with a two-frame block. An 
 
 ## Install and run
 
-From the root of the cloned repository, use the following commands in PowerShell. The recorded experiment used Python 3.14.6. The package versions are pinned in `requirements.txt`.
+From the root of the cloned repository, use the following commands in PowerShell. The pinned dependencies require Python 3.11 or later. The original recorded experiment used Python 3.14.6. A fresh Windows environment using Python 3.14.7 passed the documented installation and run on December 8, 2026. The package versions are pinned in `requirements.txt`.
 
 ```powershell
 cd svd_project
@@ -72,6 +72,21 @@ The supplied `outputs/report_spectrum.png`, `outputs/report_error.png`, and `out
 
 The main analysis script exports the larger comparison figures listed above. [metadata.json](data/metadata.json) records the prepared data and experiment details. [The code-to-source map](references/CODE_AND_SOURCE_MAP.txt) and [verified-source notes](references/VERIFIED_SOURCES.txt) connect the implementation and report to the references.
 
+## Final poster review
+
+The [poster PDF](poster/final-poster.pdf) is a one-page, 48-inch-wide by 36-inch-high review draft using the same 92-frame push-up experiment. It shows four input frames, the original frame 47 with batch and incremental rank-1/5/20 reconstructions, whole-video error against rank, the untruncated spectrum, and the storage comparison. The [editable source](poster/final-poster.tex) and [figure assets](poster/figures/) are included.
+
+Regenerate the poster figures and compile the poster from this project directory.
+
+```powershell
+.\.venv\Scripts\python.exe work/report_build/build_poster_figures.py
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=poster poster/final-poster.tex
+```
+
+The figure builder reuses `work/practice.py` and also refreshes its generated files in `outputs/`. Copilot inline autocomplete and the supporting references are described in [AI_USE_RECORD.txt](AI_USE_RECORD.txt).
+
+The [December 8 checklist](FINAL_PROJECT_CHECKLIST.txt) records the clean-install test, numerical checks, remaining submission steps, and the scope of the audit. The brief gives Friday, December 11, 2026 for the poster on Crowdmark and repository link on Canvas. Confirm the exact Canvas cutoff and your individual oral appointment there.
+
 ## Files
 
 ```text
@@ -118,7 +133,7 @@ The report bibliography also links the official NumPy, ImageIO, Pillow and Matpl
 
 I completed this project using resources provided in class and cited online references.
 
-**AI-use statement.** I used GitHub Copilot in Visual Studio Code to help define the `U` variables and set up the matrices.
+**AI-use statement.** GitHub Copilot inline autocomplete was the only AI assistance used, helping complete `U`-variable definitions and matrix setup in Visual Studio Code. Cited class materials, research papers, and official software documentation supported the code and explanations. See the [assistance record](AI_USE_RECORD.txt) for details.
 
 Hakim Nizam is the sole student participant and provided the personal video used in the experiment. The class lessons listed above support the matrix, QR, SVD and low-rank approximation concepts. The cited research papers support the incremental update method and its mathematical interpretation, while official software documentation explains the Python library operations. The video data and program runs supply the measured results.
 
