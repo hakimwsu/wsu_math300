@@ -132,6 +132,17 @@ print(f"Relative reconstruction error: {reconstruction_error:.3e}")
 print(f"Relative singular-value error: {spectrum_error:.3e}")
 print(f"Left orthogonality error: {orthogonality_error:.3e}")
 
+# Fail before exporting plots if the known-answer or full-video checks fail.
+np.testing.assert_allclose(s_small, expected, rtol=1e-12, atol=1e-12,
+                           equal_nan=False, err_msg="Known singular values failed")
+np.testing.assert_allclose(small_rebuilt, small, rtol=1e-12, atol=1e-12,
+                           equal_nan=False, err_msg="Known matrix reconstruction failed")
+np.testing.assert_allclose(
+    [reconstruction_error, spectrum_error, orthogonality_error],
+    np.zeros(3), rtol=0, atol=1e-10, equal_nan=False,
+    err_msg="Untruncated reconstruction, spectrum, or orthogonality check failed",
+)
+
 import matplotlib.pyplot as plt
 
 output_dir = Path(__file__).resolve().parents[1] / "outputs"

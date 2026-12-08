@@ -45,6 +45,8 @@ Run the commands from the `svd_project` directory. The script saves or replaces 
 
 The included data produce `Y.shape == (5184, 92)`. The small validation matrix has singular values `5, 5, 2, 0` and is reconstructed within floating-point tolerance. The recorded full-video run had an untruncated relative reconstruction error of about `8.05e-15`, relative spectrum error of `8.84e-16`, and left-basis orthogonality error of `1.56e-14`. Last digits can vary across numerical libraries and machines.
 
+The script enforces the known-matrix checks and the untruncated full-video checks before exporting plots. A failed or nonfinite comparison raises an `AssertionError` and gives the command a nonzero exit status. The known matrix uses `rtol=1e-12` and `atol=1e-12`. The dimensionless full-video diagnostics must each be within `1e-10` of zero. These explicit NumPy assertions also run when Python is started with `-O`.
+
 | Retained rank | Batch relative error | Incremental relative error |
 | --- | --- | --- |
 | 1 | 0.272091762467 | 0.272635800540 |

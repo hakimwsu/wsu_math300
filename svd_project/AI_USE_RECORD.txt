@@ -19,6 +19,11 @@ existing project was run in a fresh environment. Independent numerical checks
 were performed. The poster figure builder, work/report_build/build_poster_figures.py,
 and the poster review draft, figures, text, and layout were added.
 
+In a further December 8 review, explicit NumPy assertions were added to stop
+the script before plot export if its known-answer or untruncated full-video
+checks fail. The tolerances and code-location guide were updated to match
+the resulting 239-line script.
+
 Official project handout
 
 https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex

@@ -37,6 +37,11 @@ PASS Poster PDF compiled as one 48-by-36-inch landscape page. All figures,
 PASS Poster figure builder ran using the project's pinned dependencies and
      the existing practice.py analysis. The poster also compiled from the
      project directory using the documented command.
+PASS The later validation edit reproduced every saved CSV value. Its three
+     explicit NumPy assertions enforce the known-answer and full-video checks
+     before plot export. All 11 injected failure cases were caught in normal
+     Python and with -O, giving 22 passing failure checks with no exported
+     plots or CSVs from an invalid run. Code locations now describe 239 lines.
 
 December 8 rerun diagnostics, before any rounding for presentation
 Untruncated relative reconstruction error   7.966e-15
