@@ -60,8 +60,8 @@ has shape (5184, 92). Block size is 10. The last block contains two frames.
 
 The known test matrix has singular values 5, 5, 2, 0. Additional checks covered
 16 block-size/rank combinations and a case that detects delayed truncation.
-The latest automated full-video run gave approximate untruncated relative
-reconstruction error 8.051e-15, relative spectrum error 8.844e-16, and left
+The reference run documented in the report gave approximate untruncated
+relative reconstruction error 8.051e-15, relative spectrum error 8.844e-16, and left
 orthogonality error 1.559e-14. Last digits can vary with floating-point execution.
 
 Rank comparisons and storage values are saved in rank_comparison.csv.

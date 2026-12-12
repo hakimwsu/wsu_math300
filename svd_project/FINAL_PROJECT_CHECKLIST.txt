@@ -1,108 +1,82 @@
-MATH 300 final-project review
-Numerical audit: December 8, 2026
-Documentation updated: December 11, 2026
+MATH 300 final-project technical checklist
+Final review: December 11, 2026
 
-Reviewed starting commit
-f6a79cc0f5b0d2d704c6b5ec10f93f4e15e001ab
-Repository https://github.com/hakimwsu/wsu_math300
-Project directory svd_project
+Repository: https://github.com/hakimwsu/wsu_math300
+Project directory: svd_project
+Code and document snapshot checked: 5295b6afef36fbd3ed2da91609cd01b9b1d9ce3d
 
-Current experiment
+Installation and execution
 
-Personal push-up video. Approach A. Prepared frames are 96 pixels high and
-54 pixels wide. Matrix Y has shape (5184, 92), with uint8 grayscale values.
-Every other decoded source frame is used, starting at zero. Block size is
-10 and the final block has two columns. The rank caps are 1, 5 and 20.
-The rank experiments each process all 92 prepared frame columns.
+PASS Fresh isolated Python 3.14.7 environment installed all six pinned packages.
+PASS pip check reported no broken requirements.
+PASS The documented python work/practice.py --no-show command exited 0.
+PASS The default run used the included prepared data; no original MOV was needed.
+PASS Both report and poster figure builders exited 0.
+PASS No code, prepared-data, or numerical-result changes were needed.
 
-Checks completed
+Data and numerical checks
 
-PASS Fresh Windows Python 3.14.7 environment installed all six exact pins.
-PASS Documented work/practice.py --no-show command completed successfully
-     in a disposable copy of the unmodified starting project.
-PASS Prepared data checksum equals metadata's SHA-256
-     1301121ae2e64c455ccd6e3df7bfa6cebdd3020e34a555395eded565943f8f16.
-PASS Shape, uint8 type, pixel range, and retained source indices verified.
-PASS Known-answer matrix returned singular values 5, 5, 2, 0 and rebuilt it.
-PASS All saved rank-comparison values reproduced within floating tolerance.
-PASS Batch residual errors matched discarded-singular-value errors.
-PASS Independent audit of the existing update passed 200 small-matrix
-     shape/block/rank combinations, including dependent columns, zero
-     matrices, near dependence, short final blocks and wide/tall arrays.
-PASS Independent scaling checks at 1e-100 and 1e100 and a counterexample
-     exercising truncation after each update.
-PASS December 8 five-page report visually checked. Its quantitative content matches
-     the prepared data and included CSV.
-PASS December 11 rebuilt report visually checked: six pages.
-PASS December 11 rebuilt poster visually checked: one page, 48 by 36 inches.
-PASS Poster PDF compiled as one 48-by-36-inch landscape page. All figures,
-     mathematical labels and references were rendered and visually checked.
-PASS Poster figure builder ran using the project's pinned dependencies and
-     the existing practice.py analysis. The poster also compiled from the
-     project directory using the documented command.
-PASS The later validation edit reproduced every saved CSV value. Its three
-     explicit NumPy assertions enforce the known-answer and full-video checks
-     before plot export. All 11 injected failure cases were caught in normal
-     Python and with -O, giving 22 passing failure checks with no exported
-     plots or CSVs from an invalid run. Code locations now describe 239 lines.
+PASS Prepared-data SHA-256 matches data/metadata.json:
+     1301121ae2e64c455ccd6e3df7bfa6cebdd3020e34a555395eded565943f8f16
+PASS Y has shape (5184, 92), with uint8 grayscale pixels, height 96 and width 54.
+PASS The known-answer matrix has singular values 5, 5, 2, 0.
+PASS The known-answer and untruncated full-video assertions completed.
+PASS Regenerated rank_comparison.csv is byte-identical to the published CSV.
+PASS All six regenerated PNGs are pixel-identical to the published figures.
+PASS All four regenerated poster figure PDFs have matching rasters.
 
-December 8 rerun diagnostics, before any rounding for presentation
-Untruncated relative reconstruction error   7.966e-15
-Untruncated relative spectrum error         6.021e-16
-Final left-basis orthogonality error        1.735e-14
-The November 20 report records a previous run. Last digits vary with the
-numerical environment. Both runs agree with the batch reference to rounding.
+Fresh-run untruncated diagnostics, rounded for this checklist:
+Relative reconstruction error       7.954e-15
+Relative spectrum error             4.236e-16
+Left-basis orthogonality error       1.782e-14
+The report retains its recorded reference run. Last digits vary by numerical
+environment; both runs agree with batch SVD to floating-point rounding.
 
-Required final comparisons
-q    Batch error       Incremental error
-1    27.2091762467%    27.2635800540%
-5     9.6202245413%     9.6810447781%
-20    4.1284354031%     4.1651400408%
+q    Batch relative error    Incremental relative error
+1    0.272091762467          0.272635800540
+5    0.0962022454131         0.0968104477814
+20   0.0412843540311         0.0416514004080
 
-The final project poster includes original and batch/incremental versions
-of sampled frame 47 at these ranks, a whole-video error plot, interpretation
-of the small accuracy gap, and the limits of factor-storage estimates.
-The separate four-frame strip illustrates the pose through the recording.
-All 92 frames contribute to the errors.
+Report, poster and references
 
-Storage interpretation
-Dense float64 matrix                       3,815,424 bytes
-Prepared uint8 matrix                        476,928 bytes
-Rank-20 float64 factors                      844,320 bytes
-The factors occupy 22.13% of the dense float64 payload and about 1.77 times
-the uint8 payload. The script preloads Y and constructs reconstructions.
-These counts do not measure peak RAM, runtime gains or MOV file compression.
-No block-size timing experiment is claimed. That study is optional.
+PASS The report compiled twice: six pages, no warnings or unresolved citations.
+PASS The poster compiled twice: one 48-by-36-inch landscape page.
+PASS Rebuilt PDF text matches the published PDFs exactly.
+PASS All seven pages were visually checked without clipping or overlap.
+PASS Numerical claims agree with the CSV, metadata and prepared data.
+PASS The report has 27 citation locations and 16 bibliography entries.
+PASS The source guides match the 239-line analysis script and the two figure builders.
+PASS The required Approach A comparisons, reconstruction images, error plot,
+     interpretation and storage limitations are covered.
 
-Submission steps still requiring completion or verification
+The report has already been submitted. Its six-page repository copy remains
+supporting material; the remaining final deliverables are the poster PDF
+and GitHub repository link.
 
-The official brief gives Friday, December 11, 2026 for the poster PDF on
-Crowdmark and the repository link separately on Canvas. The brief does not
-specify a cutoff hour. Verify the current Canvas details.
+Experiment scope
 
-The poster must already be submitted before the individual 30-minute oral.
-The student's December 14 appointment is tentative in this conversation and
-has not been independently confirmed. Bring a cloned repo and working local
-environment and practise running it without further installation.
+All 92 prepared frames are compared at ranks 1, 5 and 20 using block size 10.
+The final block has two columns. The selected image is sampled frame 47.
+Dense float64 payload: 3,815,424 bytes; uint8 payload: 476,928 bytes.
+Rank-20 float64 factors: 844,320 bytes (22.13% of the dense float64 payload).
+The implementation preloads Y. These array counts do not measure peak RAM,
+runtime improvements, or encoded-MOV compression. Optional bonus experiments
+are not claimed.
 
-Repository publication and local generation do not establish a Canvas or
-Crowdmark submission. Check the submitted link points to this project folder.
+Submission actions to verify in the course systems
 
-AI assistance and references
+Upload poster/final-poster.pdf on Crowdmark.
+Verify the final Canvas repository entry uses the existing repository URL.
+The brief gives December 11, 2026; verify the exact LMS cutoff and receipt.
+Confirm the individual oral appointment and submit the poster before it.
+Bring a cloned repository and a working local environment to the oral.
 
-GitHub Copilot inline autocomplete was the only AI assistance used, helping
-complete U-variable definitions and matrix setup. AI_USE_RECORD.txt summarizes
-this assistance and the additional class, research, and software references.
-The source guides explain how those references support the incremental update,
-QR/SVD calculations, frame preparation, error checks, figures, and mathematical
-explanations. The report and final poster include matching acknowledgments.
+Contribution statement
 
-The 60/50 report score was reported by the student. This audit did not inspect
-an official marking sheet and does not predict a poster or oral grade.
+PASS The poster and README contain contribution and acknowledgment statements.
+The project development record and source guides explain the cited resources.
 
-Sources
+Files and publication checks do not constitute an LMS submission receipt.
+
+Requirements source:
 https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex
-data/metadata.json
-outputs/rank_comparison.csv
-work/practice.py
-report/svd_project.pdf

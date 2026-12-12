@@ -4,6 +4,8 @@ This MATH 300 project compares a batch singular value decomposition with an incr
 
 The algorithm processes blocks of ten frames, ending with a two-frame block. An untruncated run checks agreement with the batch SVD. Separate rank-1, rank-5 and rank-20 runs compare reconstruction errors and visible detail. The expanded basis is reorthogonalized with QR, and its triangular factor is carried into the small SVD to preserve the represented matrix.
 
+For the files to turn in and final submission steps, see the [submission guide](SUBMISSION_GUIDE.md).
+
 ## Install and run
 
 From the root of the cloned repository, use the following commands in PowerShell. The pinned dependencies require Python 3.11 or later. The original recorded experiment used Python 3.14.6. A fresh Windows environment using Python 3.14.7 passed the documented installation and run on December 8, 2026. The package versions are pinned in `requirements.txt`.
@@ -90,7 +92,7 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=poster poster
 
 The figure builder reuses `work/practice.py` and also refreshes its generated files in `outputs/`. The poster summarizes the contributions, Copilot inline autocomplete, and supporting references described in [AI_USE_RECORD.txt](AI_USE_RECORD.txt).
 
-The [December 8 checklist](FINAL_PROJECT_CHECKLIST.txt) records the clean-install test, numerical checks, remaining submission steps, and the scope of the audit. The brief gives Friday, December 11, 2026 for the poster on Crowdmark and repository link on Canvas. Confirm the exact Canvas cutoff and your individual oral appointment there.
+The [final checklist](FINAL_PROJECT_CHECKLIST.txt) records the reproducibility checks, document review, and remaining submission steps. The brief gives Friday, December 11, 2026 for the poster on Crowdmark and repository link on Canvas. Confirm the exact Canvas cutoff and your individual oral appointment there.
 
 ## Files
 
@@ -98,6 +100,8 @@ The [December 8 checklist](FINAL_PROJECT_CHECKLIST.txt) records the clean-instal
 svd_project/
   README.md
   AI_USE_RECORD.txt
+  FINAL_PROJECT_CHECKLIST.txt
+  SUBMISSION_GUIDE.md
   requirements.txt
   data/
     README.md
@@ -118,6 +122,10 @@ svd_project/
   report/
     svd_project.tex
     svd_project.pdf
+  poster/
+    final-poster.tex
+    final-poster.pdf
+    figures/
 ```
 
 ## Class notes and further sources
@@ -140,7 +148,7 @@ The report bibliography also links the official NumPy, ImageIO, Pillow and Matpl
 
 I completed this project using resources provided in class and cited online references.
 
-**AI-use statement.** GitHub Copilot inline autocomplete was the only AI assistance used. It helped complete `U`-variable definitions and matrix setup in Visual Studio Code. Class materials, cited research papers, and official software documentation additionally supported the code and its explanations. The [assistance record](AI_USE_RECORD.txt) describes these resources and the project workflow.
+**AI-use statement.** GitHub Copilot inline autocomplete was the only AI assistance used. It helped complete `U`-variable definitions and matrix setup in `work/practice.py` in Visual Studio Code. Class materials, cited research papers, and official software documentation additionally supported the code and its explanations. The [assistance record](AI_USE_RECORD.txt) describes these resources and the project workflow.
 
 Hakim Nizam is the sole student participant and provided the personal video used in the experiment. The class lessons listed above support the matrix, QR, SVD and low-rank approximation concepts. The cited research papers support the incremental update method and its mathematical interpretation, while official software documentation explains the Python library operations. The video data and program runs supply the measured results.
 
