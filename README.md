@@ -13,7 +13,8 @@ The project compares batch and block incremental SVD for a short grayscale video
 - [Prepared frame matrix](svd_project/data/prepared_frames.npy)
 - [Experiment figures and results](svd_project/outputs/)
 - [Project dependencies](svd_project/requirements.txt)
-- [Code and source guide](svd_project/references/CODE_AND_SOURCE_MAP.txt)
+- [Code walkthrough and supporting sources for all three scripts](svd_project/references/CODE_SOURCE_GUIDE.md)
+- [Detailed report bibliography and code mapping](svd_project/references/CODE_AND_SOURCE_MAP.txt)
 
 ## AI-use statement
 

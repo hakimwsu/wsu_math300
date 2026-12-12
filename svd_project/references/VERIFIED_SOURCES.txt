@@ -1,5 +1,5 @@
 Verified sources for the SVD project
-Checked November 20, 2026
+Checked December 11, 2026
 Read with the citation-review copy of the user-supplied draft.
 
 NEW SOURCES INSERTED IN THE REPORT
@@ -32,7 +32,7 @@ An answer to an open question in the incremental SVD.
 https://arxiv.org/abs/2204.05398v2
 https://arxiv.org/pdf/2204.05398v2
 Use this pinned version: arXiv version 2 was revised April 30, 2022. A later version has a different title.
-Section 2, pages 3-4, discusses the update through a smaller core; pages 5-6 discuss orthogonality loss and reorthogonalization.
+Section 2 develops the update framework; Sections 3-4 discuss orthogonality loss and algorithm modifications. In the pinned PDF, pages 10-12 discuss the example and motivation, and page 17 discusses expanded-basis reorthogonalization.
 Citation added to the numerical-stability explanation in Section 3, with a short clause identifying roundoff drift.
 The paper supports the motivation for keeping a basis orthonormal. The report does not claim its expanded-basis QR is Zhang's improved algorithm. The paper's weighted setting specializes to the ordinary inner product when its weight matrix is the identity.
 
@@ -95,10 +95,10 @@ https://numpy.org/doc/2.4/reference/generated/numpy.ravel.html
 column_stack - line 23, placing frame vectors into columns of Y:
 https://numpy.org/doc/2.4/reference/generated/numpy.column_stack.html
 
-Broadcasting - lines 57, 121, 124, 160 and 162, scaling each U column by its singular value:
+Broadcasting - lines 57, 121, 124, 171 and 173, scaling each U column by its singular value:
 https://numpy.org/doc/2.4/user/basics.broadcasting.html
 
-linalg.norm - lines 126-128 and 163-165, matrix and vector error measurements:
+linalg.norm - lines 126-128 and 174-176, matrix and vector error measurements:
 https://numpy.org/doc/2.4/reference/generated/numpy.linalg.norm.html
 
 allclose - lines 40, 50, 59, 119 and 122, comparisons within tolerances:
@@ -109,10 +109,19 @@ https://numpy.org/doc/2.4/reference/generated/numpy.linalg.svd.html
 https://numpy.org/doc/2.4/reference/generated/numpy.linalg.qr.html
 
 For exporting plots, this additional official Matplotlib page supports
-figure.savefig at line 223; reference [11] already identifies Matplotlib:
+figure.savefig at line 234; reference [11] already identifies Matplotlib:
 https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html
 The stable manual currently describes Matplotlib 3.11.2; the experiment ran
 3.11.0. This is a documentation reference, not a change of experimental version.
 
 CODE_AND_SOURCE_MAP.txt provides all 16 source mappings, report sections,
 code line numbers, explanations and limits of each reference.
+
+DECEMBER 11 COVERAGE EXTENSION
+
+CODE_SOURCE_GUIDE.md adds clickable mappings for all three Python scripts.
+It supplies direct official references for Python argv/pathlib/runpy,
+threadpoolctl, NumPy load/asarray/block/assert_allclose/nbytes/itemsize/savetxt,
+and Matplotlib subplots, styling, subplot spacing, Agg, and PercentFormatter.
+The guide distinguishes mathematical methods and API behavior from this
+experiment's data, settings, measurements, and figure-layout decisions.

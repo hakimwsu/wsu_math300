@@ -74,6 +74,8 @@ The supplied `outputs/report_spectrum.png`, `outputs/report_error.png`, and `out
 
 The main analysis script exports the larger comparison figures listed above. [metadata.json](data/metadata.json) records the prepared data and experiment details. [The code-to-source map](references/CODE_AND_SOURCE_MAP.txt) and [verified-source notes](references/VERIFIED_SOURCES.txt) connect the implementation and report to the references.
 
+The [clickable code and source walkthrough](references/CODE_SOURCE_GUIDE.md) explains the supporting references for all three Python scripts, including the report/poster figure builders. It links code ranges to class lessons, research methods, and official APIs, and identifies the experiment's own parameter and presentation choices.
+
 ## Final poster review
 
 The [poster PDF](poster/final-poster.pdf) is a one-page, 48-inch-wide by 36-inch-high review draft using the same 92-frame push-up experiment. It shows four input frames, the original frame 47 with batch and incremental rank-1/5/20 reconstructions, whole-video error against rank, the untruncated spectrum, and the storage comparison. The [editable source](poster/final-poster.tex) and [figure assets](poster/figures/) are included.
@@ -104,7 +106,9 @@ svd_project/
     practice.py
     report_build/
       build_report_figures.py
+      build_poster_figures.py
   references/
+    CODE_SOURCE_GUIDE.md
     CODE_AND_SOURCE_MAP.txt
     VERIFIED_SOURCES.txt
   outputs/
@@ -127,7 +131,7 @@ The dates below identify the lessons used. The links pin the referenced course f
 
 The shared Overleaf activities XXX, XXXI and XXXII were also consulted. [WSU_MATH300_Shared](https://www.overleaf.com/project/6a8b1c59a232e8dbbb5b0923)
 
-The incremental update follows Kühl et al. (2023), Section 2.2, equations 16–19. Brand (2006) develops related thin-SVD modification formulas. Damle's Cornell notes, pages 2–3, explain the rank-one expansion and optimal batch error. Zhang (2022), Section 2, discusses numerical orthogonality in incremental SVD. These sources support the methods and their interpretation. [Kühl et al.](https://arxiv.org/abs/2302.09149v1), [Brand](https://www.merl.com/publications/TR2006-059), [Damle](https://www.cs.cornell.edu/courses/cs3220/2020fa/SVD.pdf), [Zhang, version 2](https://arxiv.org/abs/2204.05398v2)
+The incremental update follows Kühl et al. (2023), Section 2.2, equations 16–19. Brand (2006) develops related thin-SVD modification formulas. Damle's Cornell notes, pages 2–3, explain the rank-one expansion and optimal batch error. Zhang (2022), particularly Sections 3–4, discusses numerical orthogonality in incremental SVD. These sources support the methods and their interpretation. [Kühl et al.](https://arxiv.org/abs/2302.09149v1), [Brand](https://www.merl.com/publications/TR2006-059), [Damle](https://www.cs.cornell.edu/courses/cs3220/2020fa/SVD.pdf), [Zhang, version 2](https://arxiv.org/abs/2204.05398v2)
 
 The report bibliography also links the official NumPy, ImageIO, Pillow and Matplotlib documentation for the operations used.
 
