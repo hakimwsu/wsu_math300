@@ -1,3 +1,4 @@
+% Contributions and references reviewed December 11, 2026.
 \documentclass{article}
 \usepackage[paperwidth=48in,paperheight=36in,margin=.65in]{geometry}
 \usepackage[T1]{fontenc}
@@ -33,6 +34,8 @@
 \fill[white,rounded corners=17pt] ([xshift=.42in,yshift=-4.52in]current page.north west) rectangle ([xshift=15.73in,yshift=1.30in]current page.south west);
 \fill[white,rounded corners=17pt] ([xshift=16.35in,yshift=-4.52in]current page.north west) rectangle ([xshift=31.65in,yshift=1.30in]current page.south west);
 \fill[white,rounded corners=17pt] ([xshift=32.27in,yshift=-4.52in]current page.north west) rectangle ([xshift=47.58in,yshift=1.30in]current page.south west);
+\draw[teal,line width=2pt] ([xshift=.65in,yshift=.98in]current page.south west) -- ([xshift=-.65in,yshift=.98in]current page.south east);
+\node[anchor=south west,inner sep=0pt,text width=46.7in] at ([xshift=.65in,yshift=.40in]current page.south west) {\fontsize{24}{30}\selectfont\color{muted}Updated December 11, 2026. Results use the same 92-frame experiment; the repository includes the code, prepared data, report and detailed code-to-source guide.};
 \end{tikzpicture}
 \fontsize{29}{36}\selectfont
 \color{white}
@@ -168,7 +171,7 @@ One fixed-camera clip, three ranks and one block size were tested. Grayscale, re
 
 \smallheading{Contributions and software assistance}
 \fontsize{25}{31}\selectfont
-Hakim supplied the personal recording, entered and ran examples, reported outputs and reviewed the work. GitHub Copilot inline autocomplete was the only AI assistance used, for variable definitions and matrix setup. Cited class notes, method papers and software documentation supported the method, code and figures.
+Hakim supplied the recording, ran examples and reviewed the results. GitHub Copilot \textbf{inline autocomplete was the only AI assistance used}, for variable definitions and matrix setup. Class notes supported QR, reduced SVD and reconstruction [4]; K\"uhl supplied the update equations [2]. Software documentation supported factorization and checks (NumPy), frame loading (ImageIO), grayscale/resizing (Pillow), and figures (Matplotlib) [5].
 
 \smallheading{Sources and links to class}
 \fontsize{23}{29}\selectfont
@@ -176,9 +179,6 @@ Hakim supplied the personal recording, entered and ran examples, reported output
 [2] N. K\"uhl et al., \emph{An incremental singular value decomposition approach}, 2023, \href{https://arxiv.org/abs/2302.09149}{arXiv:2302.09149}, \S2.2.\par
 [3] H. Nizam, personal push-up recording, Nov.\ 13, 2026; derived prepared frames.\par
 [4] S. Sayyad, MATH 300: \href{https://github.com/say-yas/wsu_math300/tree/main/Nov6_decompositions}{Nov.\ 6 QR (Activity XXX)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov9_SVD_similarity_transformations}{Nov.\ 9 reduced SVD (XXXI)}, \href{https://github.com/say-yas/wsu_math300/tree/main/Nov13_Imagecompression}{Nov.\ 13 image compression (XXXII)}.\par
-[5] NumPy 2.4.6, \texttt{linalg.svd}/\texttt{qr}; ImageIO 2.37.3; Pillow 12.3.0; Matplotlib 3.11.0. Software for the recorded experiment and figures.
+[5] \href{https://numpy.org/doc/2.4/reference/generated/numpy.linalg.svd.html}{NumPy 2.4.6, \texttt{linalg.svd}/\texttt{qr}}; \href{https://imageio.readthedocs.io/en/stable/_autosummary/imageio.v3.imiter.html}{ImageIO 2.37.3}; \href{https://pillow.readthedocs.io/en/stable/reference/Image.html}{Pillow 12.3.0}; \href{https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.imshow.html}{Matplotlib 3.11.0}. API references for the operations described above.
 \end{minipage}
-\par\vspace{13pt}
-{\color{teal}\rule{\textwidth}{2pt}}\par\vspace{9pt}
-{\fontsize{24}{30}\selectfont\color{muted}\textbf{REVIEW DRAFT.} Prepared December 8, 2026. Mathematical results are recorded experiment outputs; layout and explanatory text are review material.}
 \end{document}

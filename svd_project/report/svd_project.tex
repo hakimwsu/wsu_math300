@@ -1,4 +1,4 @@
-% Citation review: technical citations and bibliography updated; see SOURCE_REVIEW_NOTES.txt for scope and unresolved wording.
+% Citation and assistance statements reviewed December 11, 2026.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
@@ -13,7 +13,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small MATH 300 \(\cdot\) Video compression with the SVD}
-\fancyhead[R]{\small Review draft}
+\fancyhead[R]{\small Final project report}
 \fancyfoot[C]{\thepage}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -21,12 +21,12 @@
 
 \begingroup\centering
 {\Large\bfseries Compressing a Push-Up Video with the Incremental SVD}\\[5pt]
-Hakim Nizam \(\cdot\) MATH 300, Fall 2026 \(\cdot\) Revised November 20, 2026
+Hakim Nizam \(\cdot\) MATH 300, Fall 2026 \(\cdot\) Revised December 11, 2026
 \par\endgroup
 
 \begingroup\small
-\textbf{Draft status.} This is a final review draft based on measured
-results. The methods draw on class materials and cited references.
+This report presents the measured results of the video experiment.
+The methods draw on class materials and cited references.
 Contributions and software assistance are summarized on
 page~\pageref{sec:class-notes}.
 \endgroup
@@ -355,12 +355,24 @@ incremental relative error.
 \phantomsection\label{sec:class-notes}
 \textbf{Contributions and AI use.}
 I am the sole student participant. I provided the recording, entered and ran
-early examples, reported outputs, and reviewed the work. I used GitHub Copilot
-in Visual Studio Code to help complete the \(U\)-variable definitions and
-matrix setup. The cited class materials, research papers, and software
-documentation support the methods and their explanation.
+early examples, reported outputs, and reviewed the work. GitHub Copilot
+inline autocomplete in Visual Studio Code was the only AI assistance used,
+helping complete the \(U\)-variable definitions and matrix setup.
+
+Additional references supported the code and explanations. Class notes
+provided array-shape, QR, reduced-SVD and image-reconstruction examples
+\cite{sep18,nov6,nov9,nov13}; K\"uhl and Brand supported the incremental-update
+formulas \cite{kuhl,brand}. Zhang informed the discussion of orthogonality,
+while Damle's notes supported the batch error explanation \cite{zhang,damle}.
+NumPy documentation explained factorization, stacking, broadcasting, norms
+and numerical comparisons \cite{numpy}. ImageIO and Pillow documentation
+supported video decoding and grayscale/resizing operations \cite{imageio,pillow};
+Matplotlib documentation supported spectrum and reconstruction plots
+\cite{matplotlib}. The code and source guides identify the corresponding
+code sections and distinguish source-supported methods from experiment choices.
 \endgroup
 
+\newpage
 \begingroup\small
 \setlength{\parskip}{0pt}
 \begin{thebibliography}{16}

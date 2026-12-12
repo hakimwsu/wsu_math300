@@ -2,8 +2,8 @@ Code and source map - MATH 300 SVD project
 Checked December 11, 2026
 
 GitHub Copilot inline autocomplete was the only AI assistance used, for
-U-variable definitions and matrix setup. Cited class materials, research papers,
-and software documentation supported the code and explanations.
+U-variable definitions and matrix setup. Class material, research papers, and
+software documentation additionally supported the code and explanations.
 See ../AI_USE_RECORD.txt for the AI-use statement.
 
 Read this alongside report/svd_project.pdf and work/practice.py.

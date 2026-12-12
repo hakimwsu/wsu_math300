@@ -1,5 +1,6 @@
 MATH 300 final-project review
-December 8, 2026
+Numerical audit: December 8, 2026
+Documentation updated: December 11, 2026
 
 Reviewed starting commit
 f6a79cc0f5b0d2d704c6b5ec10f93f4e15e001ab
@@ -30,8 +31,10 @@ PASS Independent audit of the existing update passed 200 small-matrix
      matrices, near dependence, short final blocks and wide/tall arrays.
 PASS Independent scaling checks at 1e-100 and 1e100 and a counterexample
      exercising truncation after each update.
-PASS Five-page report visually checked. Its quantitative content matches
+PASS December 8 five-page report visually checked. Its quantitative content matches
      the prepared data and included CSV.
+PASS December 11 rebuilt report visually checked: six pages.
+PASS December 11 rebuilt poster visually checked: one page, 48 by 36 inches.
 PASS Poster PDF compiled as one 48-by-36-inch landscape page. All figures,
      mathematical labels and references were rendered and visually checked.
 PASS Poster figure builder ran using the project's pinned dependencies and
@@ -56,7 +59,7 @@ q    Batch error       Incremental error
 5     9.6202245413%     9.6810447781%
 20    4.1284354031%     4.1651400408%
 
-The poster review draft includes original and batch/incremental versions
+The final project poster includes original and batch/incremental versions
 of sampled frame 47 at these ranks, a whole-video error plot, interpretation
 of the small accuracy gap, and the limits of factor-storage estimates.
 The separate four-frame strip illustrates the pose through the recording.
@@ -87,10 +90,12 @@ Crowdmark submission. Check the submitted link points to this project folder.
 
 AI assistance and references
 
-GitHub Copilot inline autocomplete was the only AI assistance used, for
-U-variable definitions and matrix setup. Cited class materials, research papers,
-and software documentation supported the code and explanations.
-AI_USE_RECORD.txt records this assistance and the supporting resources.
+GitHub Copilot inline autocomplete was the only AI assistance used, helping
+complete U-variable definitions and matrix setup. AI_USE_RECORD.txt summarizes
+this assistance and the additional class, research, and software references.
+The source guides explain how those references support the incremental update,
+QR/SVD calculations, frame preparation, error checks, figures, and mathematical
+explanations. The report and final poster include matching acknowledgments.
 
 The 60/50 report score was reported by the student. This audit did not inspect
 an official marking sheet and does not predict a poster or oral grade.

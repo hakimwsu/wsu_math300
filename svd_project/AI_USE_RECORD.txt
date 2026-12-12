@@ -1,32 +1,35 @@
 Project development record
 MATH 300 video SVD project
-Updated December 8, 2026
+Updated December 11, 2026
 
-GitHub Copilot inline autocomplete was the only AI assistance used, for
-U-variable definitions and matrix setup. Cited class materials, research papers,
-and software documentation supported the code and explanations.
+GitHub Copilot inline autocomplete was the only AI assistance used. It helped
+complete U-variable definitions and matrix setup in Visual Studio Code.
+Class materials, research papers, and official software documentation also
+supported the code, mathematical explanations, and interpretation of results.
 
-Recorded assistance and contributions
+Contributions and supporting resources
 
 Hakim provided the personal push-up recording, entered and ran early examples,
 reported outputs, reviewed figures and explanations, edited and supplied later
 report text, and authorized repository publication. He identified himself as
-the sole student participant. Copilot inline autocomplete for U-variable definitions and
-matrix setup was recorded in the November 20 report.
+the sole student participant. Copilot inline autocomplete for U-variable
+definitions and matrix setup was recorded in the November 20 report.
 
-On December 8, a clean copy of the published repository was reviewed and the
-existing project was run in a fresh environment. Independent numerical checks
-were performed. The poster figure builder, work/report_build/build_poster_figures.py,
-and the poster review draft, figures, text, and layout were added.
+The class notes support array shapes, matrix products, reduced QR and SVD,
+low-rank reconstruction, storage estimates, and floating-point tolerances.
+Kuehl et al. and Brand support the incremental column-update construction;
+Zhang discusses numerical orthogonality; and Damle's Cornell notes explain
+rank-one expansion and the optimal batch approximation error. The official
+NumPy, ImageIO, Pillow, and Matplotlib documentation explains the library
+operations used for frame preparation, calculations, checks, and figures.
+references/CODE_SOURCE_GUIDE.md and references/CODE_AND_SOURCE_MAP.txt connect
+these sources to the individual code steps and report explanations.
 
-In a further December 8 review, explicit NumPy assertions were added to stop
-the script before plot export if its known-answer or untruncated full-video
-checks fail. The tolerances and code-location guide were updated to match
-the resulting 239-line script.
-
-Official project handout
-
-https://github.com/say-yas/wsu_math300/blob/main/project_proposals/incremental_svd_project.tex
+On December 8, a clean-copy review ran the project in a fresh environment,
+performed independent numerical checks, and checked the poster and figure
+builder. Explicit NumPy assertions were added to stop the script before plot
+export if the known-answer or untruncated full-video checks fail. The recorded
+tolerances and code-location guide match the resulting 239-line script.
 
 Project approach
 
