@@ -226,3 +226,9 @@ Sep21/*.html
 *.vrb
 *.fdb_latexmk
 *.fls
+Nov30_2dFFT/fft_2d_solutions.ipynb
+Dec2_Symbolic_regression/outputs/
+Dec4_pysrII_model_selection/outputs/*
+Dec7_prsr_denoising/outputs/*
+Dec9_model_discovery/outputs/*
+Dec11_PySR_lossweights/outputs/*
