@@ -17,7 +17,7 @@ The project compares batch and block incremental SVD for a short grayscale video
 
 ## AI-use statement
 
-GitHub Copilot inline autocomplete was the only AI assistance used, for U-variable definitions and matrix setup. Cited class materials, research papers, and software documentation supported the code and explanations. The [assistance record](svd_project/AI_USE_RECORD.txt) describes these resources.
+GitHub Copilot assistance with variable definitions and matrix setup was recorded in the report. 
 
 ## Class materials
 
