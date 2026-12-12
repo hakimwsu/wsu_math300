@@ -17,7 +17,7 @@ The project compares batch and block incremental SVD for a short grayscale video
 
 ## AI-use statement
 
-GitHub Copilot assistance with variable definitions and matrix setup was recorded in the report. 
+GitHub Copilot assistance with variable definitions and matrix setup was recorded in the report. The [assistance record](svd_project/AI_USE_RECORD.txt) describes the actual contributions.
 
 ## Class materials
 
